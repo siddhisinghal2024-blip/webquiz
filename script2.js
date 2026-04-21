@@ -1,35 +1,46 @@
-let d = [];
+let products = [];
+
 
 fetch("https://dummyjson.com/products")
-.then(r => r.json())
-.then(r => {
-    d = r.products;
-    show(d);
+.then(function(res){
+    return res.json();
+})
+.then(function(res){
+    products = res.products;
+    display(products);
 });
 
-function show(a) {
-    let b = document.getElementById("body");
-    b.innerHTML = "";
+function display(arr){
+    let table = document.getElementById("body");
+    table.innerHTML = "";
 
-    for (let p of a) {
-        b.innerHTML += `
-        <tr>
-            <td>${p.id}</td>
-            <td>${p.title}</td>
-            <td>${p.category}</td>
-            <td>${p.price}</td>
-            <td>${p.rating}</td>
-            <td>${p.stock}</td>
-            <td>${p.brand || "N/A"}</td>
-            <td>${p.stock > 0 ? "In Stock" : "Out of Stock"}</td>
-        </tr>`;
+    for(let i=0; i<arr.length; i++){
+        let p = arr[i];
+
+        table.innerHTML += "<tr>" +
+            "<td>" + p.id + "</td>" +
+            "<td>" + p.title + "</td>" +
+            "<td>" + p.category + "</td>" +
+            "<td>" + p.price + "</td>" +
+            "<td>" + p.rating + "</td>" +
+            "<td>" + p.stock + "</td>" +
+            "<td>" + (p.brand ? p.brand : "N/A") + "</td>" +
+            "<td>" + (p.stock > 0 ? "In Stock" : "Out of Stock") + "</td>" +
+        "</tr>";
     }
 }
 
-function low() {
-    show(d.sort((a,b)=>a.price-b.price));
+function low(){
+    products.sort(function(a,b){
+        return a.price - b.price;
+    });
+    display(products);
 }
 
-function high() {
-    show(d.sort((a,b)=>b.price-a.price));
+
+function high(){
+    products.sort(function(a,b){
+        return b.price - a.price;
+    });
+    display(products);
 }
